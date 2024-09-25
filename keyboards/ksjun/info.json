@@ -1,0 +1,8 @@
+{
+    "manufacturer": "MKHQ Keyboards",
+    "maintainer": "Kay Jay",
+    "url": "https://github.com/ksjun/qmk_firmware",
+    "usb": {
+        "vid": "0x4D4B"
+    }
+}

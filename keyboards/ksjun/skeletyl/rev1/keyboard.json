@@ -1,0 +1,23 @@
+{
+    "usb": {
+        "device_version": "1.0.0",
+        "pid": "0x0001"
+    },
+    "matrix_pins": {
+        "cols": ["F6", "F7", "B1", "B3", "B2"],
+        "rows": ["D4", "C6", "D7", "E6"]
+    },
+    "diode_direction": "COL2ROW",
+    "split": {
+        "enabled": true,
+        "soft_serial_pin": "D0",
+        "transport": {
+            "sync": {
+                "matrix_state": true
+            }
+        }
+    },
+    "processor": "atmega32u4",
+    "bootloader": "caterina",
+    "development_board": "promicro"
+}
