@@ -74,9 +74,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = 
       //,--------------------------------------------.                    ,--------------------------------------------.
       MEH(KC_Q), MEH(KC_W), MEH(KC_E), MEH(KC_R), MEH(KC_T),              MEH(KC_Y), MEH(KC_U), MEH(KC_I), MEH(KC_O), QK_BOOT,
       //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
-      MEH(KC_A), MEH(KC_S), MEH(KC_D), MEH(KC_F), MEH(KC_G),              MEH(KC_H), MEH(KC_J), MEH(KC_K), MEH(KC_L), MEH(KC_SCLN),
+      MEH(KC_A), MEH(KC_S), MEH(KC_D), MEH(KC_F), MEH(KC_G),              MEH(KC_H), MEH(KC_J), MEH(KC_K), MEH(KC_L), MEH(KC_TAB),
       //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
-      MEH(KC_Z), MEH(KC_X), MEH(KC_C), MEH(KC_V), MEH(KC_B),              MEH(KC_N), MEH(KC_M), MEH(KC_COMM), MEH(KC_DOT), MEH(KC_QUOT),
+      MEH(KC_Z), MEH(KC_X), MEH(KC_C), MEH(KC_V), MEH(KC_B),              MEH(KC_N), MEH(KC_M), MEH(KC_COMM), MEH(KC_DOT), MEH(KC_ENT),
       //|--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------|
                         TD(Q_MEH_P1), TD(Q_MEH_P2), TD(Q_MEH_P3),  XXXXXXX, XXXXXXX, XXXXXXX
                                  //`--------------------------'  `--------------------------'
