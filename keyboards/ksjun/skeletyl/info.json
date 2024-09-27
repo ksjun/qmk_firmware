@@ -1,7 +1,6 @@
 {
     "keyboard_name": "Skeletyl",
     "features": {
-        "bootmagic": true,
         "mousekey": true
     },
     "community_layouts": ["split_3x5_3"],
