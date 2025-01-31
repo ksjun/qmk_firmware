@@ -66,7 +66,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = 
       //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
       HYPR(KC_Z), C(S(KC_TAB)), C(KC_TAB), ALTTAB, G(KC_GRV),               KC_MS_L, KC_MS_D, KC_MS_U, KC_MS_R, HYPR(KC_QUOT),
       //|--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------|
-                                     XXXXXXX, XXXXXXX, XXXXXXX,    KC_BTN2, KC_BTN1, KC_BTN3
+                                     XXXXXXX, XXXXXXX, XXXXXXX,    KC_BTN2, KC_BTN1, S(A(G(KC_SPC)))
                                  //`--------------------------'  `--------------------------'
       ),
 
@@ -711,13 +711,14 @@ static void q_r3_reset(tap_dance_state_t *state, void *user_data) {
     q_r3_state = TD_NONE;
 }
 
+// F13, 16, 17, 18, 19, 20
 ////
 tap_dance_action_t tap_dance_actions[] = {
     [Q_HOME] = ACTION_TAP_DANCE_DOUBLE(KC_HOME, G(KC_LEFT)),
     [Q_END] = ACTION_TAP_DANCE_DOUBLE(KC_END, G(KC_RIGHT)),
-    [Q_MEH_P1] = ACTION_TAP_DANCE_DOUBLE(MEH(KC_P1), MEH(KC_P4)),
-    [Q_MEH_P2] = ACTION_TAP_DANCE_DOUBLE(MEH(KC_P2), MEH(KC_P5)),
-    [Q_MEH_P3] = ACTION_TAP_DANCE_DOUBLE(MEH(KC_P3), MEH(KC_P6)),
+    [Q_MEH_P1] = ACTION_TAP_DANCE_DOUBLE(MEH(KC_P1), KC_F16),
+    [Q_MEH_P2] = ACTION_TAP_DANCE_DOUBLE(KC_F13, KC_F17),
+    [Q_MEH_P3] = ACTION_TAP_DANCE_DOUBLE(MEH(KC_P3), KC_F18),
     [Q_QUOT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, q_quot_finished, q_quot_reset),
     [Q_QUOT2] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, q_quot2_finished, q_quot2_reset),
     [Q_H2] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, q_h2_finished, q_h2_reset),
