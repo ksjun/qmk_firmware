@@ -1,6 +1,5 @@
 DEFAULT_FOLDER = ksjun/skeletyl/rev1
 
-AUTO_SHIFT_ENABLE   = yes
 LTO_ENABLE          = yes
 
 OLED_DRIVER_ENABLE  = no
