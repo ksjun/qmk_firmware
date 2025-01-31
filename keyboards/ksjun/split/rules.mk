@@ -1,4 +1,4 @@
-DEFAULT_FOLDER = ksjun/skeletyl/rev1
+DEFAULT_FOLDER = ksjun/split/skeletyl
 
 LTO_ENABLE          = yes
 
