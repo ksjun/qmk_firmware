@@ -32,66 +32,64 @@ enum custom_keycodes {
 enum { Q_H1, Q_H2, Q_H3, Q_T1, Q_T2, Q_T3, Q_R3, Q_ESC, Q_HOME, Q_END, Q_QUOT, Q_QUOT2, Q_MEH_P1, Q_MEH_P2, Q_MEH_P3 };
 enum { LAYER_COLEMAK, LAYER_QWERT, LAYER_HYPER, LAYER_MEH, LAYER_SYMBOL };
 
-const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = LAYOUT_split_3x5_3(
-      //,--------------------------------------------.                    ,--------------------------------------------.
-             KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,                         KC_J,    KC_L,    KC_U,    KC_Y,TD(Q_QUOT),
-      //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
- LSFT_T(KC_A),LT(LAYER_SYMBOL,KC_R),KC_S,KC_T,LALT_T(KC_G),            LALT_T(KC_M),    KC_N,    KC_E,RCTL_T(KC_I),RSFT_T(KC_O),
-      //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
-             KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,                         KC_K,    KC_H, KC_COMM,  KC_DOT, KC_SLSH,
-      //|--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------|
-         LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL), TD(Q_R3), LT(LAYER_MEH, KC_BSPC), RCTL_T(KC_ENT)
-                                 //`--------------------------'  `--------------------------'
-
+const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = LAYOUT_split_3x6_3(
+      //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+          XXXXXXX,    KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,                         KC_J,    KC_L,    KC_U,    KC_Y,TD(Q_QUOT), XXXXXXX,
+      //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+             KC_Q,LSFT_T(KC_A),LT(LAYER_SYMBOL,KC_R),KC_S,KC_T,LALT_T(KC_G),    LALT_T(KC_M),    KC_N,    KC_E,RCTL_T(KC_I),RSFT_T(KC_O),TD(Q_QUOT),
+      //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+          ENGLISH,    KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,                         KC_K,    KC_H, KC_COMM,  KC_DOT, KC_SLSH,  HANGUL,
+      //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL),   TD(Q_R3), LT(LAYER_MEH, KC_BSPC), RCTL_T(KC_ENT)
+                                          //`--------------------------'  `--------------------------'
       ),
 
-  [LAYER_QWERT] = LAYOUT_split_3x5_3(
-      //,--------------------------------------------.                    ,--------------------------------------------.
-             KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                         KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,
-      //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
- LSFT_T(KC_A),LT(LAYER_SYMBOL, KC_S),KC_D,KC_F,LALT_T(KC_G),           LALT_T(KC_H),    KC_J,    KC_K,RCTL_T(KC_L),TD(Q_QUOT2),
-      //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
-             KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                         KC_N,    KC_M, KC_COMM,  KC_DOT, KC_SLSH,
-      //|--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------|
-         LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL), TD(Q_R3), LT(LAYER_MEH, KC_BSPC), RCTL_T(KC_ENT)
-                                 //`--------------------------'  `--------------------------'
-
+  [LAYER_QWERT] = LAYOUT_split_3x6_3(
+      //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+          XXXXXXX,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                         KC_Y,    KC_U,    KC_I,    KC_O,    KC_P, XXXXXXX,
+      //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+             KC_Q,LSFT_T(KC_A),LT(LAYER_SYMBOL, KC_S),KC_D,KC_F,LALT_T(KC_G),   LALT_T(KC_H),    KC_J,    KC_K,RCTL_T(KC_L),TD(Q_QUOT2),KC_P,
+      //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+          ENGLISH,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                         KC_N,    KC_M, KC_COMM,  KC_DOT, KC_SLSH,  HANGUL,
+      //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL),   TD(Q_R3), LT(LAYER_MEH, KC_BSPC), RCTL_T(KC_ENT)
+                                          //`--------------------------'  `--------------------------'
       ),
 
-  [LAYER_HYPER] = LAYOUT_split_3x5_3(
-      //,--------------------------------------------.                    ,--------------------------------------------.
-      HYPR(KC_Q), HYPR(KC_W), HYPR(KC_E), HYPR(KC_R), HYPR(KC_T),        HYPR(KC_Y), TD(Q_HOME), TD(Q_END), KC_WH_U, KC_WH_D,
-      //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
-      HYPR(KC_A), HYPR(KC_S), HYPR(KC_D), HYPR(KC_SPC), HYPR(KC_G),         KC_LEFT, KC_DOWN,   KC_UP,KC_RIGHT,HYPR(KC_SCLN),
-      //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
-      HYPR(KC_Z), C(S(KC_TAB)), C(KC_TAB), ALTTAB, G(KC_GRV),               KC_MS_L, KC_MS_D, KC_MS_U, KC_MS_R, HYPR(KC_QUOT),
-      //|--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------|
-                                     XXXXXXX, XXXXXXX, XXXXXXX,    KC_BTN2, KC_BTN1, S(A(G(KC_SPC)))
-                                 //`--------------------------'  `--------------------------'
+  [LAYER_HYPER] = LAYOUT_split_3x6_3(
+      //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+          XXXXXXX,HYPR(KC_Q),HYPR(KC_W),HYPR(KC_E),HYPR(KC_R),HYPR(KC_T),         HYPR(KC_Y),TD(Q_HOME),TD(Q_END),KC_WH_U,KC_WH_D,XXXXXXX,
+      //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+       HYPR(KC_Q),HYPR(KC_A),HYPR(KC_S),HYPR(KC_D),HYPR(KC_SPC),HYPR(KC_G),          KC_LEFT, KC_DOWN,   KC_UP,KC_RIGHT,HYPR(KC_SCLN),KC_WH_D,
+      //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+          XXXXXXX,HYPR(KC_Z),C(S(KC_TAB)),C(KC_TAB),ALTTAB,G(KC_GRV),                KC_MS_L, KC_MS_D, KC_MS_U, KC_MS_R, HYPR(KC_QUOT),XXXXXXX,
+      //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                              XXXXXXX, XXXXXXX, XXXXXXX,    KC_BTN2, KC_BTN1, S(A(G(KC_SPC)))
+                                          //`--------------------------'  `--------------------------'
       ),
 
-  [LAYER_MEH] = LAYOUT_split_3x5_3(
-      //,--------------------------------------------.                    ,--------------------------------------------.
-      MEH(KC_Q), MEH(KC_W), MEH(KC_E), MEH(KC_R), MEH(KC_T),              MEH(KC_Y), MEH(KC_U), MEH(KC_I), MEH(KC_O), QK_BOOT,
-      //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
-      MEH(KC_A), MEH(KC_S), MEH(KC_D), MEH(KC_F), MEH(KC_G),              MEH(KC_H), MEH(KC_J), MEH(KC_K), MEH(KC_L), MEH(KC_TAB),
-      //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
-      MEH(KC_Z), MEH(KC_X), MEH(KC_C), MEH(KC_V), MEH(KC_B),              MEH(KC_N), MEH(KC_M), MEH(KC_COMM), MEH(KC_DOT), MEH(KC_ENT),
-      //|--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------|
-                        TD(Q_MEH_P1), TD(Q_MEH_P2), TD(Q_MEH_P3),  XXXXXXX, XXXXXXX, XXXXXXX
-                                 //`--------------------------'  `--------------------------'
+  [LAYER_MEH] = LAYOUT_split_3x6_3(
+      //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+         XXXXXXX,MEH(KC_Q),MEH(KC_W),MEH(KC_E),MEH(KC_R),MEH(KC_T),                MEH(KC_Y),MEH(KC_U),MEH(KC_I),MEH(KC_O),QK_BOOT,XXXXXXX,
+      //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+        MEH(KC_Q),MEH(KC_A),MEH(KC_S),MEH(KC_D),MEH(KC_F),MEH(KC_G),                MEH(KC_H),MEH(KC_J),MEH(KC_K),MEH(KC_L),MEH(KC_TAB),XXXXXXX,
+      //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+         XXXXXXX,MEH(KC_Z),MEH(KC_X),MEH(KC_C),MEH(KC_V),MEH(KC_B),                MEH(KC_N),MEH(KC_M),MEH(KC_COMM),MEH(KC_DOT),MEH(KC_ENT),XXXXXXX,
+      //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                 TD(Q_MEH_P1),TD(Q_MEH_P2),TD(Q_MEH_P3),    XXXXXXX, XXXXXXX, XXXXXXX
+                                          //`--------------------------'  `--------------------------'
       ),
 
-  [LAYER_SYMBOL] = LAYOUT_split_3x5_3(
-      //,--------------------------------------------.                    ,--------------------------------------------.
-          XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                      XXXXXXX,    KC_7,    KC_8,    KC_9, XXXXXXX,
-      //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
-          XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                      KC_MINS,    KC_4,    KC_5,    KC_6,  KC_TAB,
-      //|--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------|
-          XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                      XXXXXXX,    KC_1,    KC_2,    KC_3,  KC_DOT,
-      //|--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------|
-                                     XXXXXXX,  KC_SPC, XXXXXXX,    KC_BSPC,    KC_0,  KC_ENT
-                                 //`--------------------------'  `--------------------------'
+  [LAYER_SYMBOL] = LAYOUT_split_3x6_3(
+      //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+          XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                      XXXXXXX,    KC_7,    KC_8,    KC_9, XXXXXXX, XXXXXXX,
+      //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+          XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                      KC_MINS,    KC_4,    KC_5,    KC_6,  KC_TAB, XXXXXXX,
+      //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+          XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                      XXXXXXX,    KC_1,    KC_2,    KC_3,  KC_DOT, XXXXXXX,
+      //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                              XXXXXXX,  KC_SPC, XXXXXXX,    KC_BSPC,    KC_0,  KC_ENT
+                                          //`--------------------------'  `--------------------------'
       )};
 
 ///// COMBO
@@ -755,8 +753,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             }
             break;
 
-        case KC_INT9:
         case ENGLISH:
+        case KC_INT9:
             if (record->event.pressed) {
                 setColemak();
                 tap_code16(HYPR(KC_P7));
