@@ -112,6 +112,7 @@ enum combos {
     CB_LPRN,
     CB_LCBR,
     CB_AT,
+    CB_AT2,
     CB_SCLN,
     CB_HASH,
     CB_RPRN,
@@ -172,6 +173,7 @@ static const uint16_t PROGMEM c_r_1_24_combo[] = {KC_L, KC_Y, COMBO_END};
 static const uint16_t PROGMEM c_r_2_23_combo[] = {KC_N, KC_E, COMBO_END};
 static const uint16_t PROGMEM c_r_2_34_combo[] = {KC_E, RCTL_T(KC_I), COMBO_END};
 static const uint16_t PROGMEM c_r_2_45_combo[] = {RCTL_T(KC_I), RSFT_T(KC_O), COMBO_END};
+static const uint16_t PROGMEM c_r_2_56_combo[] = {RSFT_T(KC_O), TD(Q_QUOT), COMBO_END};
 static const uint16_t PROGMEM c_r_2_24_combo[] = {KC_N, RCTL_T(KC_I), COMBO_END};
 static const uint16_t PROGMEM c_r_2_2_3_2_combo[] = {KC_N, KC_H, COMBO_END};
 static const uint16_t PROGMEM c_r_2_5_3_5_combo[] = {RSFT_T(KC_O), KC_SLSH, COMBO_END};
@@ -209,6 +211,7 @@ static combo_t key_combos_c[] = {
     [CB_3] = COMBO(c_r_1_23_combo, KC_3),
     [CB_4] = COMBO(c_r_1_34_combo, KC_4),
     [CB_AT] = COMBO(c_r_1_45_combo, KC_AT),
+    [CB_AT2] = COMBO(c_r_2_56_combo, KC_AT),
     [CB_ASTR] = COMBO(c_r_1_24_combo, KC_ASTR),
     [CB_COLN] = COMBO(c_r_2_23_combo, KC_COLN),
     [CB_1] = COMBO(c_r_2_34_combo, KC_1),
@@ -267,6 +270,7 @@ static const uint16_t PROGMEM q_r_1_25_combo[] = {KC_U, TD(Q_QUOT2), COMBO_END};
 static const uint16_t PROGMEM q_r_2_23_combo[] = {KC_J, KC_K, COMBO_END};
 static const uint16_t PROGMEM q_r_2_34_combo[] = {KC_K, RCTL_T(KC_L), COMBO_END};
 static const uint16_t PROGMEM q_r_2_45_combo[] = {RCTL_T(KC_L), TD(Q_QUOT2), COMBO_END};
+static const uint16_t PROGMEM q_r_2_56_combo[] = {TD(Q_QUOT2), KC_P, COMBO_END};
 static const uint16_t PROGMEM q_r_2_24_combo[] = {KC_J, RCTL_T(KC_L), COMBO_END};
 static const uint16_t PROGMEM q_r_2_2_3_2_combo[] = {KC_J, KC_M, COMBO_END};
 static const uint16_t PROGMEM q_r_2_5_3_5_combo[] = {TD(Q_QUOT2), KC_SLSH, COMBO_END};
@@ -302,6 +306,7 @@ static combo_t key_combos_q[] = {
     [CB_3] = COMBO(q_r_1_23_combo, KC_3),
     [CB_4] = COMBO(q_r_1_34_combo, KC_4),
     [CB_AT] = COMBO(q_r_1_45_combo, KC_AT),
+    [CB_AT2] = COMBO(q_r_2_56_combo, KC_AT),
     [CB_5] = COMBO(q_r_1_25_combo, KC_5),
     [CB_ASTR] = COMBO(q_r_1_24_combo, KC_ASTR),
     [CB_COLN] = COMBO(q_r_2_23_combo, KC_COLN),
