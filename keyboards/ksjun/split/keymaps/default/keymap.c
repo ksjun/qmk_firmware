@@ -29,7 +29,7 @@ enum custom_keycodes {
     TRIU,
 };
 // Tap dance enums
-enum { Q_H1, Q_H2, Q_H3, Q_T1, Q_T2, Q_T3, Q_R3, Q_ESC, Q_HOME, Q_END, Q_QUOT, Q_QUOT2, Q_MEH_P1, Q_MEH_P2, Q_MEH_P3 };
+enum { Q_H1, Q_H2, Q_H3, Q_T1, Q_T2, Q_T3, Q_ESC, Q_HOME, Q_END, Q_QUOT, Q_QUOT2, Q_MEH_P1, Q_MEH_P2, Q_MEH_P3 };
 enum { LAYER_COLEMAK, LAYER_QWERT, LAYER_HYPER, LAYER_MEH, LAYER_SYMBOL };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = LAYOUT_split_3x6_3(
@@ -40,7 +40,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = 
       //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
           ENGLISH,    KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,                         KC_K,    KC_H, KC_COMM,  KC_DOT, KC_SLSH,  HANGUL,
       //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL),   TD(Q_R3), LT(LAYER_MEH, KC_BSPC), RCTL_T(KC_ENT)
+                LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL),   LGUI_T(KC_UNDS), LT(LAYER_MEH, KC_BSPC), RCTL_T(KC_ENT)
                                           //`--------------------------'  `--------------------------'
       ),
 
@@ -52,7 +52,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = 
       //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
           ENGLISH,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                         KC_N,    KC_M, KC_COMM,  KC_DOT, KC_SLSH,  HANGUL,
       //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL),   TD(Q_R3), LT(LAYER_MEH, KC_BSPC), RCTL_T(KC_ENT)
+                LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL),   LGUI_T(KC_UNDS), LT(LAYER_MEH, KC_BSPC), RCTL_T(KC_ENT)
                                           //`--------------------------'  `--------------------------'
       ),
 
@@ -191,7 +191,7 @@ static const uint16_t PROGMEM c_r_1_3_2_4_combo[] = {KC_U, RCTL_T(KC_I), COMBO_E
 // static const uint16_t PROGMEM c_r_3_25_combo[] = { KC_H, KC_SLSH, COMBO_END };
 static const uint16_t PROGMEM c_r_23_32_combo[] = {KC_H, KC_E, COMBO_END};
 
-static const uint16_t PROGMEM c_r23_combo[] = {TD(Q_R3), LT(LAYER_MEH, KC_BSPC), COMBO_END};
+static const uint16_t PROGMEM c_r23_combo[] = {LGUI_T(KC_UNDS), LT(LAYER_MEH, KC_BSPC), COMBO_END};
 
 static combo_t key_combos_c[] = {
     [CB_TILD] = COMBO(c_l_1_12_combo, KC_TILD),
@@ -387,13 +387,13 @@ static void resetLayerCommandKey(void) {
 
 bool get_auto_shifted_key(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        // base keys
+        // base keys: to UPPER
         case KC_A ... KC_Z:
         case KC_COMM:
         case KC_DOT:
         case KC_SLSH:
 
-        // homerow keys
+        // homerow keys: to UPPER
         case LSFT_T(KC_A):
         case LT(LAYER_SYMBOL, KC_R):
         case LALT_T(KC_G):
@@ -401,6 +401,9 @@ bool get_auto_shifted_key(uint16_t keycode, keyrecord_t *record) {
         case RCTL_T(KC_I):
         case RSFT_T(KC_O):
 
+        // to tripple keys
+        case LGUI_T(KC_UNDS):
+        case LGUI_T(KC_EQL):
         /* case LCTL_T(KC_ESC): */
         /* case RCTL_T(KC_ENT): */
             return true;
@@ -410,6 +413,7 @@ bool get_auto_shifted_key(uint16_t keycode, keyrecord_t *record) {
 
 bool get_retro_tapping(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
+        // Tap Hold 키는 retro tapping까지 사용해야 한다.
         case LSFT_T(KC_A):
         case LT(LAYER_SYMBOL, KC_R):
         case LALT_T(KC_G):
@@ -417,6 +421,8 @@ bool get_retro_tapping(uint16_t keycode, keyrecord_t *record) {
         case RCTL_T(KC_I):
         case RSFT_T(KC_O):
 
+        case LGUI_T(KC_UNDS):
+        case LGUI_T(KC_EQL):
         /* case LCTL_T(KC_ESC): */
         /* case RCTL_T(KC_ENT): */
             return true;
@@ -424,26 +430,25 @@ bool get_retro_tapping(uint16_t keycode, keyrecord_t *record) {
     return false;
 }
 
-/*
 void autoshift_press_user(uint16_t keycode, bool shifted, keyrecord_t *record) {
     switch (keycode) {
-        case LCTL_T(KC_ESC):
+        // KC_UNDS 는 shift가 있어서 tripple이 아니더라도 autoshift 또는 tap dance를 사용해서 구현해야 한다.
+        case LGUI_T(KC_UNDS):
             if (shifted) {
-                setColemak();
-                tap_code16(HYPR(KC_P7));
-            } else {
-                register_code16(KC_ESC);
+                tap_code16(KC_UNDS);
+                tap_code16(KC_UNDS);
             }
+            register_code16(KC_UNDS);
             break;
-        case RCTL_T(KC_ENT):
+
+        case LGUI_T(KC_EQL):
             if (shifted) {
-                setQwert();
-                tap_code16(MEH(KC_P7));
-            } else {
-                register_code16(KC_ENT);
+                tap_code16(KC_EQL);
+                tap_code16(KC_EQL);
             }
+            register_code16(KC_EQL);
             break;
-        // base layer
+
         default:
             if (shifted) {
                 add_weak_mods(MOD_BIT(KC_LSFT));
@@ -455,17 +460,11 @@ void autoshift_press_user(uint16_t keycode, bool shifted, keyrecord_t *record) {
 
 void autoshift_release_user(uint16_t keycode, bool shifted, keyrecord_t *record) {
     switch (keycode) {
-        case LCTL_T(KC_ESC):
-            if (shifted) {
-            } else {
-                unregister_code16(KC_ESC);
-            }
+        case LGUI_T(KC_UNDS):
+            unregister_code16(KC_UNDS);
             break;
-        case RCTL_T(KC_ENT):
-            if (shifted) {
-            } else {
-                unregister_code16(KC_ENT);
-            }
+        case LGUI_T(KC_EQL):
+            unregister_code16(KC_EQL);
             break;
         default:
             // & 0xFF gets the Tap key for Tap Holds, required when using Retro Shift
@@ -474,7 +473,6 @@ void autoshift_release_user(uint16_t keycode, bool shifted, keyrecord_t *record)
             unregister_code16((IS_RETRO(keycode)) ? keycode & 0xFF : keycode);
     }
 }
-*/
 
 //////////// tap dance
 typedef enum {
@@ -660,60 +658,6 @@ static void q_h2_reset(tap_dance_state_t *state, void *user_data) {
     q_h2_state = TD_NONE;
 }
 
-////
-static td_state_t q_r3_state = TD_NONE;
-
-static void q_r3_finished(tap_dance_state_t *state, void *user_data) {
-    q_r3_state = cur_dance(state);
-    switch (q_r3_state) {
-        case TD_SINGLE_TAP:
-            register_code16(KC_UNDS);
-            break;
-        case TD_SINGLE_HOLD:
-            register_mods(MOD_BIT(KC_LGUI));
-            break;
-        case TD_DOUBLE_TAP:
-            tap_code16(KC_UNDS);
-            tap_code16(KC_UNDS);
-            register_code16(KC_UNDS);
-            break;
-        case TD_DOUBLE_HOLD:
-            tap_code16(KC_UNDS);
-            register_mods(MOD_BIT(KC_LGUI));
-            break;
-        case TD_TRIPLE_TAP:
-            tap_code16(KC_UNDS);
-            tap_code16(KC_UNDS);
-            register_code16(KC_UNDS);
-            break;
-        case TD_TRIPLE_HOLD:
-            tap_code16(KC_UNDS);
-            tap_code16(KC_UNDS);
-            register_mods(MOD_BIT(KC_LGUI));
-            break;
-        default:
-            break;
-    }
-}
-
-static void q_r3_reset(tap_dance_state_t *state, void *user_data) {
-    switch (q_r3_state) {
-        case TD_SINGLE_TAP:
-        case TD_DOUBLE_TAP:
-        case TD_TRIPLE_TAP:
-            unregister_code16(KC_UNDS);
-            break;
-        case TD_SINGLE_HOLD:
-        case TD_DOUBLE_HOLD:
-        case TD_TRIPLE_HOLD:
-            unregister_mods(MOD_BIT(KC_LGUI));
-            break;
-        default:
-            break;
-    }
-    q_r3_state = TD_NONE;
-}
-
 // F13, 16, 17, 18, 19, 20
 ////
 tap_dance_action_t tap_dance_actions[] = {
@@ -725,7 +669,6 @@ tap_dance_action_t tap_dance_actions[] = {
     [Q_QUOT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, q_quot_finished, q_quot_reset),
     [Q_QUOT2] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, q_quot2_finished, q_quot2_reset),
     [Q_H2] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, q_h2_finished, q_h2_reset),
-    [Q_R3] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, q_r3_finished, q_r3_reset),
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
@@ -805,7 +748,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         default:
             break;
     }
-    // dprintf("KL: kc: 1x%04X, col: %u, row: %u, pressed: %b, time: %u, interrupt: %b, count: %u\n", keycode, record->event.key.col, record->event.key.row, record->event.pressed, record->event.time, record->tap.interrupted, record->tap.count);
     return true;
 }
 
