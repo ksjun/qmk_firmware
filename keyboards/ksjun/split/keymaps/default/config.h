@@ -27,7 +27,7 @@
 #define RETRO_TAPPING
 #define RETRO_TAPPING_PER_KEY
 
-#define RETRO_SHIFT 700
+#define RETRO_SHIFT 500
 
 #define TAP_CODE_DELAY 0
 
