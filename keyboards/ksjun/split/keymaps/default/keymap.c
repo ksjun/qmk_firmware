@@ -26,10 +26,9 @@ enum custom_keycodes {
     ALTTAB = SAFE_RANGE,
     HANGUL,
     ENGLISH,
-    TRIU,
 };
 // Tap dance enums
-enum { Q_H1, Q_H2, Q_H3, Q_T1, Q_T2, Q_T3, Q_ESC, Q_HOME, Q_END, Q_QUOT, Q_QUOT2, Q_MEH_P1, Q_MEH_P2, Q_MEH_P3 };
+enum { Q_HOME, Q_END, Q_QUOT, Q_QUOT2, Q_MEH_P1, Q_MEH_P2, Q_MEH_P3 };
 enum { LAYER_COLEMAK, LAYER_QWERT, LAYER_HYPER, LAYER_MEH, LAYER_SYMBOL };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = LAYOUT_split_3x6_3(
@@ -404,8 +403,6 @@ bool get_auto_shifted_key(uint16_t keycode, keyrecord_t *record) {
         // to tripple keys
         case LGUI_T(KC_UNDS):
         case LGUI_T(KC_EQL):
-        /* case LCTL_T(KC_ESC): */
-        /* case RCTL_T(KC_ENT): */
             return true;
     }
     return false;
@@ -423,8 +420,6 @@ bool get_retro_tapping(uint16_t keycode, keyrecord_t *record) {
 
         case LGUI_T(KC_UNDS):
         case LGUI_T(KC_EQL):
-        /* case LCTL_T(KC_ESC): */
-        /* case RCTL_T(KC_ENT): */
             return true;
     }
     return false;
@@ -498,27 +493,6 @@ static td_state_t cur_dance_key(tap_dance_state_t *state) {
         else
             return TD_DOUBLE_HOLD;
     } else if (state->interrupted || state->count == 3) {
-        if (!state->pressed)
-            return TD_TRIPLE_TAP;
-        else
-            return TD_TRIPLE_HOLD;
-    }
-
-    return TD_UNKNOWN;
-}
-
-static td_state_t cur_dance(tap_dance_state_t *state) {
-    if (state->count == 1) {
-        if (!state->pressed)
-            return TD_SINGLE_TAP;
-        else
-            return TD_SINGLE_HOLD;
-    } else if (state->count == 2) {
-        if (!state->pressed)
-            return TD_DOUBLE_TAP;
-        else
-            return TD_DOUBLE_HOLD;
-    } else if (state->count == 3) {
         if (!state->pressed)
             return TD_TRIPLE_TAP;
         else
@@ -617,47 +591,6 @@ static void q_quot2_reset(tap_dance_state_t *state, void *user_data) {
     q_quot2_state = TD_NONE;
 }
 
-static td_state_t q_h2_state = TD_NONE;
-
-static void q_h2_finished(tap_dance_state_t *state, void *user_data) {
-    if (get_highest_layer(layer_state) > LAYER_QWERT) {
-        return;
-    }
-    q_h2_state = cur_dance(state);
-    switch (q_h2_state) {
-        case TD_SINGLE_TAP:
-            register_code16(KC_UNDS);
-            break;
-        case TD_SINGLE_HOLD:
-            tap_code16(KC_UNDS);
-            break;
-        case TD_DOUBLE_HOLD:
-        case TD_TRIPLE_HOLD:
-        case TD_TRIPLE_TAP:
-        case TD_DOUBLE_TAP:
-            tap_code16(KC_UNDS);
-            tap_code16(KC_UNDS);
-            tap_code16(KC_UNDS);
-            break;
-        default:
-            break;
-    }
-}
-
-static void q_h2_reset(tap_dance_state_t *state, void *user_data) {
-    if (get_highest_layer(layer_state) > LAYER_QWERT) {
-        return;
-    }
-    switch (q_h2_state) {
-        case TD_SINGLE_TAP:
-            unregister_code16(KC_UNDS);
-            break;
-        default:
-            break;
-    }
-    q_h2_state = TD_NONE;
-}
-
 // F13, 16, 17, 18, 19, 20
 ////
 tap_dance_action_t tap_dance_actions[] = {
@@ -668,7 +601,6 @@ tap_dance_action_t tap_dance_actions[] = {
     [Q_MEH_P3] = ACTION_TAP_DANCE_DOUBLE(MEH(KC_P3), KC_F18),
     [Q_QUOT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, q_quot_finished, q_quot_reset),
     [Q_QUOT2] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, q_quot2_finished, q_quot2_reset),
-    [Q_H2] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, q_h2_finished, q_h2_reset),
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
@@ -682,14 +614,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 pressLayerCommandKey();
                 register_code(KC_TAB);
                 unregister_code(KC_TAB);
-            }
-            return false;
-
-        case TRIU:
-            if (record->event.pressed) {
-                tap_code16(KC_UNDS);
-                tap_code16(KC_UNDS);
-                tap_code16(KC_UNDS);
             }
             return false;
 
@@ -715,36 +639,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             }
             return true;
 
-        /*
-        case LT(LAYER_HYPER, KC_SPC):
-            if (record->event.pressed) {
-                uint8_t mod_state = get_mods();
-                if (mod_state == MOD_BIT(KC_LGUI)) {
-                    hangul_key_registered = true;
-                    return false;
-                }
-                if (mod_state == MOD_BIT(KC_RGUI) || mod_state == MOD_BIT(KC_LGUI)) {
-                    if (isColemakEnabled) {
-                        setQwert();
-                        unregister_mods(MOD_BIT(KC_RGUI));
-                        tap_code16(MEH(KC_U));
-                        register_mods(MOD_BIT(KC_RGUI));
-                    } else {
-                        setColemak();
-                        tap_code16(HYPR(KC_E));
-                    }
-                    hangul_key_registered = true;
-                    return false;
-                }
-            } else {
-                if (hangul_key_registered) {
-                    hangul_key_registered = false;
-                    return false;
-                }
-            }
-            return true;
-            break;
-        */
         default:
             break;
     }
