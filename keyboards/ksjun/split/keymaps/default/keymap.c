@@ -72,9 +72,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = 
 
   [LAYER_MEH] = LAYOUT_split_3x6_3(
       //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-         XXXXXXX,MEH(KC_Q),MEH(KC_W),MEH(KC_E),MEH(KC_R),MEH(KC_T),                MEH(KC_Y),MEH(KC_U),MEH(KC_I),MEH(KC_O),QK_BOOT,XXXXXXX,
+         XXXXXXX,MEH(KC_Q),MEH(KC_W),MEH(KC_E),MEH(KC_R),MEH(KC_T),                MEH(KC_Y),MEH(KC_U),MEH(KC_I),MEH(KC_O),MEH(KC_P),XXXXXXX,
       //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-        MEH(KC_Q),MEH(KC_A),MEH(KC_S),MEH(KC_D),MEH(KC_F),MEH(KC_G),                MEH(KC_H),MEH(KC_J),MEH(KC_K),MEH(KC_L),MEH(KC_TAB),QK_BOOT,
+        MEH(KC_Q),MEH(KC_A),MEH(KC_S),MEH(KC_D),MEH(KC_F),MEH(KC_G),                MEH(KC_H),MEH(KC_J),MEH(KC_K),MEH(KC_L),MEH(KC_TAB),MEH(KC_P),
       //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
          XXXXXXX,MEH(KC_Z),MEH(KC_X),MEH(KC_C),MEH(KC_V),MEH(KC_B),                MEH(KC_N),MEH(KC_M),MEH(KC_COMM),MEH(KC_DOT),MEH(KC_ENT),XXXXXXX,
       //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
@@ -133,6 +133,7 @@ enum combos {
     CB_ENG,
     CB_HAN2,
     CB_ENG2,
+    CB_BOOT,
 
     COMBO_LENGTH
 };
@@ -195,6 +196,8 @@ static const uint16_t PROGMEM c_r_23_32_combo[] = {KC_H, KC_E, COMBO_END};
 
 static const uint16_t PROGMEM c_r23_combo[] = {LGUI_T(KC_UNDS), LT(LAYER_MEH, KC_BSPC), COMBO_END};
 
+static const uint16_t PROGMEM c_meh_r_3_45_combo[] = {MEH(KC_DOT), MEH(KC_ENT), COMBO_END};
+
 static combo_t key_combos_c[] = {
     [CB_TILD] = COMBO(c_l_1_12_combo, KC_TILD),
     [CB_7] = COMBO(c_l_1_23_combo, KC_7),
@@ -224,6 +227,7 @@ static combo_t key_combos_c[] = {
     [CB_PERC] = COMBO(c_r_3_45_combo, KC_PERC),
     [CB_RCBR] = COMBO(c_r_3_24_combo, KC_RCBR),
     [CB_R23] = COMBO(c_r23_combo, KC_DEL),
+    [CB_BOOT] = COMBO(c_meh_r_3_45_combo, QK_BOOT),
     [CB_2] = COMBO(c_r_1_3_2_2_combo, KC_2),
     [CB_5] = COMBO(c_r_1_3_2_4_combo, KC_5),
     [CB_8] = COMBO(c_l_1_3_2_4_combo, KC_8),
@@ -320,6 +324,7 @@ static combo_t key_combos_q[] = {
     [CB_PERC] = COMBO(q_r_3_45_combo, KC_PERC),
     [CB_RCBR] = COMBO(q_r_3_24_combo, KC_RCBR),
     [CB_R23] = COMBO(c_r23_combo, KC_DEL),
+    [CB_BOOT] = COMBO(c_meh_r_3_45_combo, QK_BOOT),
     [CB_2] = COMBO(q_r_1_3_2_2_combo, KC_2),
     [CB_5] = COMBO(q_r_1_3_2_4_combo, KC_5),
     [CB_8] = COMBO(q_l_1_3_2_4_combo, KC_8),
