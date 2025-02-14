@@ -406,6 +406,9 @@ bool get_auto_shifted_key(uint16_t keycode, keyrecord_t *record) {
         // to tripple keys
         case LGUI_T(KC_UNDS):
         case LGUI_T(KC_EQL):
+
+        // to ctrl-w
+        case LT(LAYER_MEH, KC_BSPC):
             return true;
     }
     return false;
@@ -423,6 +426,7 @@ bool get_retro_tapping(uint16_t keycode, keyrecord_t *record) {
 
         case LGUI_T(KC_UNDS):
         case LGUI_T(KC_EQL):
+        case LT(LAYER_MEH, KC_BSPC):
             return true;
     }
     return false;
@@ -447,6 +451,14 @@ void autoshift_press_user(uint16_t keycode, bool shifted, keyrecord_t *record) {
             register_code16(KC_EQL);
             break;
 
+        case LT(LAYER_MEH, KC_BSPC):
+            if (shifted) {
+                register_code16(C(KC_W));
+            } else {
+                register_code16(KC_BSPC);
+            }
+            break;
+
         default:
             if (shifted) {
                 add_weak_mods(MOD_BIT(KC_LSFT));
@@ -463,6 +475,14 @@ void autoshift_release_user(uint16_t keycode, bool shifted, keyrecord_t *record)
             break;
         case LGUI_T(KC_EQL):
             unregister_code16(KC_EQL);
+            break;
+
+        case LT(LAYER_MEH, KC_BSPC):
+            if (shifted) {
+                unregister_code16(C(KC_W));
+            } else {
+                unregister_code16(KC_BSPC);
+            }
             break;
         default:
             // & 0xFF gets the Tap key for Tap Holds, required when using Retro Shift
