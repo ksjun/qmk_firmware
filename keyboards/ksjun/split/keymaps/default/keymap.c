@@ -31,11 +31,14 @@ enum custom_keycodes {
 enum { Q_HOME, Q_END, Q_QUOT, Q_QUOT2, Q_MEH_P1, Q_MEH_P2, Q_MEH_P3 };
 enum { LAYER_COLEMAK, LAYER_QWERT, LAYER_HYPER, LAYER_MEH, LAYER_SYMBOL };
 
+// autoshift의 경우 AUTO_SHIFT_MODIFIERS가 설정되어 있지 않은 경우 modifier가 눌린 상태에서 동작하지 않는다.
+// 하지만 KC_LSFT는 예외로 동작하여 KC_LSFT가 눌린 상태에서 autoshift 설정된 키가 짧게 눌린 경우에도 autoshift가 동작하는 문제가 있다.
+// 따라서 LSFT_T() 대신 RSFT_T()를 사용하여 이를 회피한다.
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = LAYOUT_split_3x6_3(
       //,-----------------------------------------------------.                    ,-----------------------------------------------------.
           XXXXXXX,    KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,                         KC_J,    KC_L,    KC_U,    KC_Y,TD(Q_QUOT), XXXXXXX,
       //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-             KC_Q,LSFT_T(KC_A),LT(LAYER_SYMBOL,KC_R),KC_S,KC_T,LALT_T(KC_G),    LALT_T(KC_M),    KC_N,    KC_E,RCTL_T(KC_I),RSFT_T(KC_O),TD(Q_QUOT),
+             KC_Q,RSFT_T(KC_A),LT(LAYER_SYMBOL,KC_R),KC_S,KC_T,LALT_T(KC_G),    LALT_T(KC_M),    KC_N,    KC_E,RCTL_T(KC_I),RSFT_T(KC_O),TD(Q_QUOT),
       //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
           ENGLISH,    KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,                         KC_K,    KC_H, KC_COMM,  KC_DOT, KC_SLSH,  HANGUL,
       //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
@@ -47,7 +50,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = 
       //,-----------------------------------------------------.                    ,-----------------------------------------------------.
           XXXXXXX,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                         KC_Y,    KC_U,    KC_I,    KC_O,    KC_P, XXXXXXX,
       //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-             KC_Q,LSFT_T(KC_A),LT(LAYER_SYMBOL, KC_S),KC_D,KC_F,LALT_T(KC_G),   LALT_T(KC_H),    KC_J,    KC_K,RCTL_T(KC_L),TD(Q_QUOT2),KC_P,
+             KC_Q,RSFT_T(KC_A),LT(LAYER_SYMBOL, KC_S),KC_D,KC_F,LALT_T(KC_G),   LALT_T(KC_H),    KC_J,    KC_K,RCTL_T(KC_L),TD(Q_QUOT2),KC_P,
       //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
           ENGLISH,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                         KC_N,    KC_M, KC_COMM,  KC_DOT, KC_SLSH,  HANGUL,
       //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
@@ -142,13 +145,13 @@ static const uint16_t PROGMEM c_l_1_34_combo[] = {KC_F, KC_P, COMBO_END};
 // static const uint16_t PROGMEM c_l_1_45_combo[] = { KC_P, KC_B, COMBO_END };
 static const uint16_t PROGMEM c_l_1_24_combo[] = {KC_W, KC_P, COMBO_END};
 
-static const uint16_t PROGMEM c_l_2_12_combo[] = {LSFT_T(KC_A), LT(LAYER_SYMBOL, KC_R), COMBO_END};
+static const uint16_t PROGMEM c_l_2_12_combo[] = {RSFT_T(KC_A), LT(LAYER_SYMBOL, KC_R), COMBO_END};
 static const uint16_t PROGMEM c_l_2_23_combo[] = {LT(LAYER_SYMBOL, KC_R), KC_S, COMBO_END};
 static const uint16_t PROGMEM c_l_2_34_combo[] = {KC_S, KC_T, COMBO_END};
 // static const uint16_t PROGMEM c_l_2_45_combo[] = { KC_T, LALT_T(KC_G), COMBO_END };
 static const uint16_t PROGMEM c_l_2_24_combo[] = {LT(LAYER_SYMBOL, KC_R), KC_T, COMBO_END};
 static const uint16_t PROGMEM c_l_2_4_3_4_combo[] = {KC_T, KC_D, COMBO_END};
-static const uint16_t PROGMEM c_l_2_1_3_1_combo[] = {LSFT_T(KC_A), KC_Z, COMBO_END};
+static const uint16_t PROGMEM c_l_2_1_3_1_combo[] = {RSFT_T(KC_A), KC_Z, COMBO_END};
 
 static const uint16_t PROGMEM c_l_3_12_combo[] = {KC_Z, KC_X, COMBO_END};
 static const uint16_t PROGMEM c_l_3_23_combo[] = {KC_X, KC_C, COMBO_END};
@@ -239,13 +242,13 @@ static const uint16_t PROGMEM q_l_1_34_combo[] = {KC_E, KC_R, COMBO_END};
 // static const uint16_t PROGMEM q_l_1_45_combo[] = { KC_R, KC_T, COMBO_END };
 static const uint16_t PROGMEM q_l_1_24_combo[] = {KC_W, KC_R, COMBO_END};
 
-static const uint16_t PROGMEM q_l_2_12_combo[] = {LSFT_T(KC_A), LT(LAYER_SYMBOL, KC_S), COMBO_END};
+static const uint16_t PROGMEM q_l_2_12_combo[] = {RSFT_T(KC_A), LT(LAYER_SYMBOL, KC_S), COMBO_END};
 static const uint16_t PROGMEM q_l_2_23_combo[] = {LT(LAYER_SYMBOL, KC_S), KC_D, COMBO_END};
 static const uint16_t PROGMEM q_l_2_34_combo[] = {KC_D, KC_F, COMBO_END};
 // static const uint16_t PROGMEM q_l_2_45_combo[] = { KC_F, LALT_T(KC_G), COMBO_END };
 static const uint16_t PROGMEM q_l_2_24_combo[] = {LT(LAYER_SYMBOL, KC_S), KC_F, COMBO_END};
 static const uint16_t PROGMEM q_l_2_4_3_4_combo[] = {KC_F, KC_V, COMBO_END};
-static const uint16_t PROGMEM q_l_2_1_3_1_combo[] = {LSFT_T(KC_A), KC_Z, COMBO_END};
+static const uint16_t PROGMEM q_l_2_1_3_1_combo[] = {RSFT_T(KC_A), KC_Z, COMBO_END};
 
 static const uint16_t PROGMEM q_l_3_12_combo[] = {KC_Z, KC_X, COMBO_END};
 static const uint16_t PROGMEM q_l_3_23_combo[] = {KC_X, KC_C, COMBO_END};
@@ -393,7 +396,7 @@ bool get_auto_shifted_key(uint16_t keycode, keyrecord_t *record) {
         case KC_SLSH:
 
         // homerow keys: to UPPER
-        case LSFT_T(KC_A):
+        case RSFT_T(KC_A):
         case LT(LAYER_SYMBOL, KC_R):
         case LALT_T(KC_G):
         case LALT_T(KC_M):
@@ -411,7 +414,7 @@ bool get_auto_shifted_key(uint16_t keycode, keyrecord_t *record) {
 bool get_retro_tapping(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         // Tap Hold 키는 retro tapping까지 사용해야 한다.
-        case LSFT_T(KC_A):
+        case RSFT_T(KC_A):
         case LT(LAYER_SYMBOL, KC_R):
         case LALT_T(KC_G):
         case LALT_T(KC_M):
