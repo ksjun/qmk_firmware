@@ -62,7 +62,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = 
       //,-----------------------------------------------------.                    ,-----------------------------------------------------.
           XXXXXXX,HYPR(KC_Q),HYPR(KC_W),HYPR(KC_E),HYPR(KC_R),HYPR(KC_T),         HYPR(KC_Y),TD(Q_HOME),TD(Q_END),KC_WH_U,KC_WH_D,XXXXXXX,
       //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-       HYPR(KC_Q),HYPR(KC_A),HYPR(KC_S),HYPR(KC_D),HYPR(KC_SPC),HYPR(KC_G),          KC_LEFT, KC_DOWN,   KC_UP,KC_RIGHT,HYPR(KC_SCLN),KC_WH_D,
+       HYPR(KC_Q),HYPR(KC_A),HYPR(KC_S),HYPR(KC_D),HYPR(KC_F),HYPR(KC_SPC),          KC_LEFT, KC_DOWN,   KC_UP,KC_RIGHT,HYPR(KC_SCLN),KC_WH_D,
       //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
           XXXXXXX,HYPR(KC_Z),C(S(KC_TAB)),C(KC_TAB),ALTTAB,G(KC_GRV),                KC_MS_L, KC_MS_D, KC_MS_U, KC_MS_R, HYPR(KC_QUOT),XXXXXXX,
       //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
