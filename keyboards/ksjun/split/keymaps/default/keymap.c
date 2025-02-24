@@ -133,6 +133,7 @@ enum combos {
     CB_ENG,
     CB_HAN2,
     CB_ENG2,
+    CB_MEH_BSLS,
     CB_BOOT,
     CB_SLEEP,
 
@@ -198,6 +199,7 @@ static const uint16_t PROGMEM c_r_23_32_combo[] = {KC_H, KC_E, COMBO_END};
 static const uint16_t PROGMEM c_r23_combo[] = {LGUI_T(KC_UNDS), LT(LAYER_MEH, KC_BSPC), COMBO_END};
 
 static const uint16_t PROGMEM c_meh_r_3_45_combo[] = {MEH(KC_DOT), MEH(KC_ENT), COMBO_END};
+static const uint16_t PROGMEM c_meh_r_1_45_combo[] = {MEH(KC_O), MEH(KC_P), COMBO_END};
 static const uint16_t PROGMEM c_l123[] = {LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL), COMBO_END};
 
 static combo_t key_combos_c[] = {
@@ -229,7 +231,8 @@ static combo_t key_combos_c[] = {
     [CB_PERC] = COMBO(c_r_3_45_combo, KC_PERC),
     [CB_RCBR] = COMBO(c_r_3_24_combo, KC_RCBR),
     [CB_R23] = COMBO(c_r23_combo, KC_DEL),
-    [CB_BOOT] = COMBO(c_meh_r_3_45_combo, QK_BOOT),
+    [CB_BOOT] = COMBO(c_meh_r_1_45_combo, QK_BOOT),
+    [CB_MEH_BSLS] = COMBO(c_meh_r_3_45_combo, MEH(KC_BSLS)),
     [CB_2] = COMBO(c_r_1_3_2_2_combo, KC_2),
     [CB_5] = COMBO(c_r_1_3_2_4_combo, KC_5),
     [CB_8] = COMBO(c_l_1_3_2_4_combo, KC_8),
@@ -327,7 +330,8 @@ static combo_t key_combos_q[] = {
     [CB_PERC] = COMBO(q_r_3_45_combo, KC_PERC),
     [CB_RCBR] = COMBO(q_r_3_24_combo, KC_RCBR),
     [CB_R23] = COMBO(c_r23_combo, KC_DEL),
-    [CB_BOOT] = COMBO(c_meh_r_3_45_combo, QK_BOOT),
+    [CB_BOOT] = COMBO(c_meh_r_1_45_combo, QK_BOOT),
+    [CB_MEH_BSLS] = COMBO(c_meh_r_3_45_combo, MEH(KC_BSLS)),
     [CB_2] = COMBO(q_r_1_3_2_2_combo, KC_2),
     [CB_5] = COMBO(q_r_1_3_2_4_combo, KC_5),
     [CB_8] = COMBO(q_l_1_3_2_4_combo, KC_8),
