@@ -134,6 +134,7 @@ enum combos {
     CB_HAN2,
     CB_ENG2,
     CB_BOOT,
+    CB_SLEEP,
 
     COMBO_LENGTH
 };
@@ -197,6 +198,7 @@ static const uint16_t PROGMEM c_r_23_32_combo[] = {KC_H, KC_E, COMBO_END};
 static const uint16_t PROGMEM c_r23_combo[] = {LGUI_T(KC_UNDS), LT(LAYER_MEH, KC_BSPC), COMBO_END};
 
 static const uint16_t PROGMEM c_meh_r_3_45_combo[] = {MEH(KC_DOT), MEH(KC_ENT), COMBO_END};
+static const uint16_t PROGMEM c_l123[] = {LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL), COMBO_END};
 
 static combo_t key_combos_c[] = {
     [CB_TILD] = COMBO(c_l_1_12_combo, KC_TILD),
@@ -237,6 +239,7 @@ static combo_t key_combos_c[] = {
     [CB_ENG2] = COMBO(c_l_2_1_3_1_combo, ENGLISH),
     [CB_HAN] = COMBO(c_r_2_2_3_2_combo, HANGUL),
     [CB_HAN2] = COMBO(c_r_2_5_3_5_combo, HANGUL),
+    [CB_SLEEP] = COMBO(c_l123, HYPR(KC_MINS)),
 };
 
 //////////////////////
@@ -334,6 +337,7 @@ static combo_t key_combos_q[] = {
     [CB_ENG2] = COMBO(q_l_2_1_3_1_combo, ENGLISH),
     [CB_HAN] = COMBO(q_r_2_2_3_2_combo, HANGUL),
     [CB_HAN2] = COMBO(q_r_2_5_3_5_combo, HANGUL),
+    [CB_SLEEP] = COMBO(c_l123, HYPR(KC_MINS)),
 };
 
 combo_t     key_combos[COMBO_LENGTH];
