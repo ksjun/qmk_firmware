@@ -66,7 +66,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {[LAYER_COLEMAK] = 
       //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
           XXXXXXX,HYPR(KC_Z),C(S(KC_TAB)),C(KC_TAB),ALTTAB,G(KC_GRV),                KC_MS_L, KC_MS_D, KC_MS_U, KC_MS_R, HYPR(KC_QUOT),XXXXXXX,
       //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                              XXXXXXX, XXXXXXX, XXXXXXX,    KC_BTN2, KC_BTN1, S(A(G(KC_SPC)))
+                                              XXXXXXX, XXXXXXX, XXXXXXX,    KC_BTN2, KC_BTN1, HYPR(KC_ENT)
                                           //`--------------------------'  `--------------------------'
       ),
 
@@ -136,6 +136,7 @@ enum combos {
     CB_MEH_BSLS,
     CB_BOOT,
     CB_SLEEP,
+    CB_BRIGHT,
 
     COMBO_LENGTH
 };
@@ -201,6 +202,7 @@ static const uint16_t PROGMEM c_r23_combo[] = {LGUI_T(KC_UNDS), LT(LAYER_MEH, KC
 static const uint16_t PROGMEM c_meh_r_3_45_combo[] = {MEH(KC_DOT), MEH(KC_ENT), COMBO_END};
 static const uint16_t PROGMEM c_meh_r_1_45_combo[] = {MEH(KC_O), MEH(KC_P), COMBO_END};
 static const uint16_t PROGMEM c_l123[] = {LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL), COMBO_END};
+static const uint16_t PROGMEM c_r123[] = {LGUI_T(KC_UNDS), LT(LAYER_MEH, KC_BSPC), RCTL_T(KC_ENT), COMBO_END};
 
 static combo_t key_combos_c[] = {
     [CB_TILD] = COMBO(c_l_1_12_combo, KC_TILD),
@@ -243,6 +245,7 @@ static combo_t key_combos_c[] = {
     [CB_HAN] = COMBO(c_r_2_2_3_2_combo, HANGUL),
     [CB_HAN2] = COMBO(c_r_2_5_3_5_combo, HANGUL),
     [CB_SLEEP] = COMBO(c_l123, HYPR(KC_MINS)),
+    [CB_BRIGHT] = COMBO(c_r123, HYPR(KC_EQL)),
 };
 
 //////////////////////
@@ -342,6 +345,7 @@ static combo_t key_combos_q[] = {
     [CB_HAN] = COMBO(q_r_2_2_3_2_combo, HANGUL),
     [CB_HAN2] = COMBO(q_r_2_5_3_5_combo, HANGUL),
     [CB_SLEEP] = COMBO(c_l123, HYPR(KC_MINS)),
+    [CB_BRIGHT] = COMBO(c_r123, HYPR(KC_EQL)),
 };
 
 combo_t     key_combos[COMBO_LENGTH];
@@ -669,6 +673,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             }
             break;
 
+        case HYPR(KC_A):
         case LCTL_T(KC_ESC):
             if (record->event.pressed) {
                 setColemak();
