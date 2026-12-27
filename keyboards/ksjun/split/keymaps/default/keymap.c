@@ -204,7 +204,7 @@ static const uint16_t PROGMEM c_meh_r_1_45_combo[] = {MEH(KC_O), MEH(KC_P), COMB
 static const uint16_t PROGMEM c_l123[] = {LCTL_T(KC_ESC), LT(LAYER_HYPER, KC_SPC), LGUI_T(KC_EQL), COMBO_END};
 static const uint16_t PROGMEM c_r123[] = {LGUI_T(KC_UNDS), LT(LAYER_MEH, KC_BSPC), RCTL_T(KC_ENT), COMBO_END};
 
-static combo_t key_combos_c[] = {
+combo_t key_combos[] = {
     [CB_TILD] = COMBO(c_l_1_12_combo, KC_TILD),
     [CB_7] = COMBO(c_l_1_23_combo, KC_7),
     [CB_6] = COMBO(c_l_1_34_combo, KC_6),
@@ -248,116 +248,9 @@ static combo_t key_combos_c[] = {
     [CB_BRIGHT] = COMBO(c_r123, HYPR(KC_EQL)),
 };
 
-//////////////////////
-static const uint16_t PROGMEM q_l_1_12_combo[] = {KC_Q, KC_W, COMBO_END};
-static const uint16_t PROGMEM q_l_1_23_combo[] = {KC_W, KC_E, COMBO_END};
-static const uint16_t PROGMEM q_l_1_34_combo[] = {KC_E, KC_R, COMBO_END};
-// static const uint16_t PROGMEM q_l_1_45_combo[] = { KC_R, KC_T, COMBO_END };
-static const uint16_t PROGMEM q_l_1_24_combo[] = {KC_W, KC_R, COMBO_END};
-
-static const uint16_t PROGMEM q_l_2_12_combo[] = {RSFT_T(KC_A), LT(LAYER_SYMBOL, KC_S), COMBO_END};
-static const uint16_t PROGMEM q_l_2_23_combo[] = {LT(LAYER_SYMBOL, KC_S), KC_D, COMBO_END};
-static const uint16_t PROGMEM q_l_2_34_combo[] = {KC_D, KC_F, COMBO_END};
-// static const uint16_t PROGMEM q_l_2_45_combo[] = { KC_F, LALT_T(KC_G), COMBO_END };
-static const uint16_t PROGMEM q_l_2_24_combo[] = {LT(LAYER_SYMBOL, KC_S), KC_F, COMBO_END};
-static const uint16_t PROGMEM q_l_2_4_3_4_combo[] = {KC_F, KC_V, COMBO_END};
-static const uint16_t PROGMEM q_l_2_1_3_1_combo[] = {RSFT_T(KC_A), KC_Z, COMBO_END};
-
-static const uint16_t PROGMEM q_l_3_12_combo[] = {KC_Z, KC_X, COMBO_END};
-static const uint16_t PROGMEM q_l_3_23_combo[] = {KC_X, KC_C, COMBO_END};
-static const uint16_t PROGMEM q_l_3_34_combo[] = {KC_C, KC_V, COMBO_END};
-// static const uint16_t PROGMEM q_l_3_45_combo[] = { KC_V, KC_B, COMBO_END };
-static const uint16_t PROGMEM q_l_3_24_combo[] = {KC_X, KC_V, COMBO_END};
-// static const uint16_t PROGMEM q_l_3_234_combo[] = { KC_X, KC_C, KC_V, COMBO_END };
-static const uint16_t PROGMEM q_l_1_3_2_4_combo[] = {KC_E, KC_F, COMBO_END};
-static const uint16_t PROGMEM q_l_1_3_2_2_combo[] = {KC_E, LT(LAYER_SYMBOL, KC_S), COMBO_END};
-static const uint16_t PROGMEM q_l_23_34_combo[]   = {KC_D, KC_V, COMBO_END};
-
-///////
-// static const uint16_t PROGMEM q_r_1_12_combo[] = { KC_Y, KC_U, COMBO_END };
-static const uint16_t PROGMEM q_r_1_23_combo[] = {KC_U, KC_I, COMBO_END};
-static const uint16_t PROGMEM q_r_1_34_combo[] = {KC_I, KC_O, COMBO_END};
-static const uint16_t PROGMEM q_r_1_45_combo[] = {KC_O, KC_P, COMBO_END};
-static const uint16_t PROGMEM q_r_1_24_combo[] = {KC_U, KC_O, COMBO_END};
-static const uint16_t PROGMEM q_r_1_25_combo[] = {KC_U, TD(Q_QUOT2), COMBO_END};
-
-// static const uint16_t PROGMEM q_r_2_12_combo[] = { LALT_T(KC_H), KC_J, COMBO_END };
-static const uint16_t PROGMEM q_r_2_23_combo[] = {KC_J, KC_K, COMBO_END};
-static const uint16_t PROGMEM q_r_2_34_combo[] = {KC_K, RCTL_T(KC_L), COMBO_END};
-static const uint16_t PROGMEM q_r_2_45_combo[] = {RCTL_T(KC_L), TD(Q_QUOT2), COMBO_END};
-static const uint16_t PROGMEM q_r_2_56_combo[] = {TD(Q_QUOT2), KC_P, COMBO_END};
-static const uint16_t PROGMEM q_r_2_24_combo[] = {KC_J, RCTL_T(KC_L), COMBO_END};
-static const uint16_t PROGMEM q_r_2_2_3_2_combo[] = {KC_J, KC_M, COMBO_END};
-static const uint16_t PROGMEM q_r_2_5_3_5_combo[] = {TD(Q_QUOT2), KC_SLSH, COMBO_END};
-
-// static const uint16_t PROGMEM q_r_3_12_combo[] = { KC_N, KC_M, COMBO_END };
-static const uint16_t PROGMEM q_r_3_23_combo[]    = {KC_M, KC_COMM, COMBO_END};
-static const uint16_t PROGMEM q_r_3_34_combo[]    = {KC_COMM, KC_DOT, COMBO_END};
-static const uint16_t PROGMEM q_r_3_45_combo[]    = {KC_DOT, KC_SLSH, COMBO_END};
-static const uint16_t PROGMEM q_r_3_24_combo[]    = {KC_M, KC_DOT, COMBO_END};
-static const uint16_t PROGMEM q_r_1_3_2_2_combo[] = {KC_I, KC_J, COMBO_END};
-static const uint16_t PROGMEM q_r_1_3_2_4_combo[] = {KC_I, RCTL_T(KC_L), COMBO_END};
-// static const uint16_t PROGMEM q_r_3_234_combo[] = { KC_M, KC_COMM, KC_DOT, COMBO_END };
-// static const uint16_t PROGMEM q_r_3_25_combo[] = { KC_M, KC_SLSH, COMBO_END };
-static const uint16_t PROGMEM q_r_23_32_combo[] = {KC_K, KC_M, COMBO_END};
-
-static const uint16_t PROGMEM q_r_3_25_combo[] = {KC_M, KC_SLSH, COMBO_END};
-
-static combo_t key_combos_q[] = {
-    [CB_TILD] = COMBO(q_l_1_12_combo, KC_TILD),
-    [CB_7] = COMBO(q_l_1_23_combo, KC_7),
-    [CB_6] = COMBO(q_l_1_34_combo, KC_6),
-    [CB_PLUS] = COMBO(q_l_1_24_combo, KC_PLUS),
-    [CB_TAB] = COMBO(q_l_2_12_combo, KC_TAB),
-    [CB_0] = COMBO(q_l_2_23_combo, KC_0),
-    [CB_SCLN] = COMBO(q_l_2_34_combo, KC_SCLN),
-    [CB_MINS] = COMBO(q_l_2_24_combo, KC_MINS),
-    [CB_DLR] = COMBO(q_l_3_12_combo, KC_DLR),
-    [CB_LBRC] = COMBO(q_l_3_23_combo, KC_LBRC),
-    [CB_LPRN] = COMBO(q_l_3_34_combo, KC_LPRN),
-    [CB_AMPR] = COMBO(q_l_23_34_combo, KC_AMPR),
-    [CB_LCBR] = COMBO(q_l_3_24_combo, KC_LCBR),
-    [CB_EXLM] = COMBO(q_r_2_24_combo, KC_EXLM),
-    [CB_3] = COMBO(q_r_1_23_combo, KC_3),
-    [CB_4] = COMBO(q_r_1_34_combo, KC_4),
-    [CB_AT] = COMBO(q_r_1_45_combo, KC_AT),
-    [CB_AT2] = COMBO(q_r_2_56_combo, KC_AT),
-    [CB_5] = COMBO(q_r_1_25_combo, KC_5),
-    [CB_ASTR] = COMBO(q_r_1_24_combo, KC_ASTR),
-    [CB_COLN] = COMBO(q_r_2_23_combo, KC_COLN),
-    [CB_1] = COMBO(q_r_2_34_combo, KC_1),
-    [CB_HASH] = COMBO(q_r_2_45_combo, KC_HASH),
-    [CB_PIPE] = COMBO(q_r_23_32_combo, KC_PIPE),
-    [CB_RPRN] = COMBO(q_r_3_23_combo, KC_RPRN),
-    [CB_RBRC] = COMBO(q_r_3_34_combo, KC_RBRC),
-    [CB_PERC] = COMBO(q_r_3_45_combo, KC_PERC),
-    [CB_RCBR] = COMBO(q_r_3_24_combo, KC_RCBR),
-    [CB_R23] = COMBO(c_r23_combo, KC_DEL),
-    [CB_BOOT] = COMBO(c_meh_r_1_45_combo, QK_BOOT),
-    [CB_MEH_BSLS] = COMBO(c_meh_r_3_45_combo, MEH(KC_BSLS)),
-    [CB_2] = COMBO(q_r_1_3_2_2_combo, KC_2),
-    [CB_5] = COMBO(q_r_1_3_2_4_combo, KC_5),
-    [CB_8] = COMBO(q_l_1_3_2_4_combo, KC_8),
-    [CB_9] = COMBO(q_l_1_3_2_2_combo, KC_9),
-    [CB_BSLS] = COMBO(q_r_3_25_combo, KC_BSLS),
-    [CB_ENG] = COMBO(q_l_2_4_3_4_combo, ENGLISH),
-    [CB_ENG2] = COMBO(q_l_2_1_3_1_combo, ENGLISH),
-    [CB_HAN] = COMBO(q_r_2_2_3_2_combo, HANGUL),
-    [CB_HAN2] = COMBO(q_r_2_5_3_5_combo, HANGUL),
-    [CB_SLEEP] = COMBO(c_l123, HYPR(KC_MINS)),
-    [CB_BRIGHT] = COMBO(c_r123, HYPR(KC_EQL)),
-};
-
-combo_t     key_combos[COMBO_LENGTH];
-static void setColemakCombo(void) {
-    for (int i = 0; i < COMBO_LENGTH; ++i) {
-        key_combos[i] = key_combos_c[i];
-    }
-}
-static void setQwertyCombo(void) {
-    for (int i = 0; i < COMBO_LENGTH; ++i) {
-        key_combos[i] = key_combos_q[i];
-    }
+// Combos are defined once with Colemak keycodes; the QWERTY layer triggers them by key position.
+uint8_t combo_ref_from_layer(uint8_t layer) {
+    return layer == LAYER_QWERT ? LAYER_COLEMAK : layer;
 }
 
 static bool isColemakEnabled = true;
@@ -366,7 +259,6 @@ static void setColemak(void) {
     if (!isColemakEnabled) {
         default_layer_set(1UL << LAYER_COLEMAK);
         isColemakEnabled = true;
-        setColemakCombo();
     }
 }
 
@@ -375,7 +267,6 @@ static void setQwert(void) {
     if (isColemakEnabled) {
         default_layer_set(1UL << LAYER_QWERT);
         isColemakEnabled = false;
-        setQwertyCombo();
     }
 }
 
@@ -419,6 +310,10 @@ bool get_auto_shifted_key(uint16_t keycode, keyrecord_t *record) {
         case LALT_T(KC_M):
         case RCTL_T(KC_I):
         case RSFT_T(KC_O):
+        // QWERTY (Hangul) home row
+        case LT(LAYER_SYMBOL, KC_S):
+        case LALT_T(KC_H):
+        case RCTL_T(KC_L):
 
         // to tripple keys
         case LGUI_T(KC_UNDS):
@@ -440,6 +335,10 @@ bool get_retro_tapping(uint16_t keycode, keyrecord_t *record) {
         case LALT_T(KC_M):
         case RCTL_T(KC_I):
         case RSFT_T(KC_O):
+        // QWERTY (Hangul) home row
+        case LT(LAYER_SYMBOL, KC_S):
+        case LALT_T(KC_H):
+        case RCTL_T(KC_L):
 
         case LGUI_T(KC_UNDS):
         case LGUI_T(KC_EQL):
@@ -542,6 +441,13 @@ static td_state_t cur_dance_key(tap_dance_state_t *state) {
     return TD_UNKNOWN;
 }
 
+// Three or more taps type that many quotes, e.g. ''' in Python.
+static void tap_quotes(uint8_t count) {
+    for (uint8_t i = 0; i < count; ++i) {
+        tap_code(KC_QUOT);
+    }
+}
+
 ////
 static td_state_t q_quot_state = TD_NONE;
 
@@ -564,14 +470,13 @@ static void q_quot_finished(tap_dance_state_t *state, void *user_data) {
             tap_code16(KC_CIRC);
             break;
         default:
+            tap_quotes(state->count);
             break;
     }
 }
 
 static void q_quot_reset(tap_dance_state_t *state, void *user_data) {
-    if (get_highest_layer(layer_state) > LAYER_QWERT) {
-        return;
-    }
+    // Do not check the layer here: a key registered in finished() must always be released.
     switch (q_quot_state) {
         case TD_SINGLE_TAP:
             unregister_code(KC_QUOT);
@@ -607,14 +512,13 @@ static void q_quot2_finished(tap_dance_state_t *state, void *user_data) {
             tap_code16(KC_CIRC);
             break;
         default:
+            tap_quotes(state->count);
             break;
     }
 }
 
 static void q_quot2_reset(tap_dance_state_t *state, void *user_data) {
-    if (get_highest_layer(layer_state) > LAYER_QWERT) {
-        return;
-    }
+    // Do not check the layer here: a key registered in finished() must always be released.
     switch (q_quot2_state) {
         case TD_SINGLE_TAP:
             unregister_code(KC_QUOT);
@@ -674,8 +578,14 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             break;
 
         case HYPR(KC_A):
-        case LCTL_T(KC_ESC):
             if (record->event.pressed) {
+                setColemak();
+            }
+            return true;
+
+        case LCTL_T(KC_ESC):
+            // Only the ESC tap switches modes; a Ctrl hold is handled in post_process_record_user().
+            if (record->event.pressed && record->tap.count > 0) {
                 setColemak();
             }
             return true;
@@ -684,6 +594,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             break;
     }
     return true;
+}
+
+// Use Colemak positions for shortcuts while a non-shift modifier is held in Hangul mode.
+void post_process_record_user(uint16_t keycode, keyrecord_t *record) {
+    const bool    is_shortcut = get_mods() & ~MOD_MASK_SHIFT;
+    const uint8_t layer       = (isColemakEnabled || is_shortcut) ? LAYER_COLEMAK : LAYER_QWERT;
+    if (default_layer_state != ((layer_state_t)1 << layer)) {
+        default_layer_set((layer_state_t)1 << layer);
+    }
 }
 
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
@@ -697,7 +616,6 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 }
 
 void keyboard_post_init_user(void) {
-    setColemakCombo();
 #ifdef CONSOLE_ENABLE
     debug_enable = true;
     // Customise these values to desired behaviour
